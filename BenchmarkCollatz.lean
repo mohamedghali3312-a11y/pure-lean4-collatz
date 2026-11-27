@@ -22,7 +22,7 @@ theorem giant_number_descent_certified :
     exact Nat.le_trans (Nat.pow_le_pow_right (by decide) hle) (Nat.le_add_right (2 ^ 200) 3)
   · decide
 
-/-- Audit exact de couverture jusqu'à 4096 classes modulaires (m = 4, 6, 8, 10, 12)
+-- Audit exact de couverture jusqu'à 4096 classes modulaires (m = 4, 6, 8, 10, 12)
 #eval countDescendingClasses 4
 #eval countDescendingClasses 6
 #eval countDescendingClasses 8
