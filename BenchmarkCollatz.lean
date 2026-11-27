@@ -3,14 +3,14 @@ import PureCollatz
 namespace CollatzBenchmark
 open PureCollatz
 
-/-- Certificat noyau (0 axiome) : pour m = 4 (16 classes), au moins 14/16 (87.5%) descendent -/
+/-- Certificat noyau (0 axiome) : pour m = 4 (16 classes), exactement 11/16 descendent -/
 theorem collatz_mod16_coverage_certified :
-    14 ≤ countDescendingClasses 4 := by
+    countDescendingClasses 4 = 11 := by
   decide
 
-/-- Certificat noyau (0 axiome) : pour m = 6 (64 classes), au moins 54/64 (84.3%) descendent -/
+/-- Certificat noyau (0 axiome) : pour m = 6 (64 classes), exactement 42/64 descendent -/
 theorem collatz_mod64_coverage_certified :
-    54 ≤ countDescendingClasses 6 := by
+    countDescendingClasses 6 = 42 := by
   decide
 
 /-- Application directe à un entier géant congru à 3 mod 16 (2^200 + 3) :
