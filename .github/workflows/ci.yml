@@ -1,0 +1,19 @@
+name: Pure Lean 4 Collatz & Terras Modular Benchmark CI
+on: [push, pull_request]
+jobs:
+  verify-and-benchmark:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: false
+      - name: Compile PureCollatz & Run Modular Coverage Benchmark
+        run: |
+          LEAN_PATH=. lean -o PureCollatz.olean PureCollatz.lean
+          START=$(date +%s%N)
+          LEAN_PATH=. lean BenchmarkCollatz.lean
+          END=$(date +%s%N)
+          ELAPSED_MS=$(( (END - START) / 1000000 ))
+          echo "Modular Coverage & Kernel Proof Execution Time: ${ELAPSED_MS} ms"
