@@ -66,7 +66,7 @@ theorem terras_affine_linearity : ∀ (m q r : Nat),
     have hpow3 : 3 ^ ((if r % 2 == 1 then 1 else 0) + oddCount m (terrasStep r)) =
         3 ^ (oddCount m (terrasStep r)) * c := by
       by_cases hodd : (r % 2 == 1) = true
-      · simp [c, hodd, Nat.add_comm]
+      · simp [c, hodd, Nat.pow_add, Nat.mul_comm]
       · simp [c, hodd]
     rw [hpow3, Nat.mul_assoc]
 
